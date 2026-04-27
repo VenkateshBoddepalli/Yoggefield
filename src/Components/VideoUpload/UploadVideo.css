@@ -1,0 +1,103 @@
+.add-icon {
+  font-size: 40px !important;
+  color: #ff7e5f;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #fff;
+  padding: 20px;
+  width: 400px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal input,
+.modal select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.dropzone {
+  border: 2px dashed #ff7e5f;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.preview video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: #ff7e5f;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close-btn {
+  background: gray;
+}
+
+.fab-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+
+  font-size: 45px !important;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7e5f, #ff7e5f);
+  padding: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+  animation: pulse 2s infinite;
+}
+
+.fab-icon.hover {
+  font-size: 45px !important;
+  box-shadow: 0 10px 30px rgba(255, 126, 95, 0.6);
+  transform: scale(1.1) rotate(10deg);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    width: 90%;
+  }
+}

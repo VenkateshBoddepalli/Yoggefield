@@ -1,0 +1,194 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+}
+
+/* ===== CONTAINER ===== */
+.admin-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated Glow Background */
+.admin-container::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent);
+  animation: moveGlow 8s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow {
+  0% {
+    transform: translate(-60px, -60px);
+  }
+  100% {
+    transform: translate(60px, 60px);
+  }
+}
+
+/* ===== CARD ===== */
+.form-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 440px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  z-index: 1;
+
+  /* Entry Animation */
+  animation: fadeSlideUp 0.6s ease;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover glow */
+.form-card:hover {
+  box-shadow: 0 10px 50px rgba(99, 102, 241, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ===== TITLE ===== */
+.form-card h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== FORM ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== INPUT ===== */
+.form input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+/* Placeholder */
+.form input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Focus Animation */
+.form input:focus {
+  border-color: #6366f1;
+  background: rgba(0, 0, 0, 0.5);
+  outline: none;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.6),
+              0 0 0 4px rgba(99, 102, 241, 0.15);
+  transform: scale(1.02);
+}
+
+/* File input tweak */
+.form input[type="file"] {
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* ===== BUTTON ===== */
+.form button {
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button shine effect */
+.form button::after {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: -100%;
+  left: -100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+  transform: rotate(25deg);
+  transition: 0.5s;
+}
+
+.form button:hover::after {
+  top: 0;
+  left: 0;
+}
+
+/* Hover */
+.form button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* Active */
+.form button:active {
+  transform: scale(0.98);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  .form-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .form input {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .form button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .admin-container::before {
+    width: 300px;
+    height: 300px;
+  }
+}

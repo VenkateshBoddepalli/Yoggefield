@@ -1,0 +1,86 @@
+/* Full screen dark background */
+body {
+  background-color: #000;
+}
+
+/* Dialog backdrop (overlay behind modal) */
+.MuiBackdrop-root {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Glass dialog */
+.glass-dialog {
+  border-radius: 20px !important;
+  backdrop-filter: blur(25px);
+  background: rgba(0, 0, 0, 0.4) !important; /* darker glass */
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Content */
+.glass-content {
+  text-align: center;
+  padding: 30px !important;
+  color: #fff;
+}
+
+/* Title */
+.title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+/* Input */
+.MuiTextField-root input {
+  color: #fff;
+}
+
+/* Input border */
+.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #667eea;
+}
+
+/* Icons (eye icon) */
+.MuiSvgIcon-root {
+  color: #ccc;
+}
+
+/* Button */
+.verify-btn {
+  margin-top: 10px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  text-transform: none !important;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.verify-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .glass-content {
+    padding: 20px !important;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+}
